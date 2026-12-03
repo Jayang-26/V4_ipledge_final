@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C1A3A">
+<title>UCCM | SightConnect Interactive Experience</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-home">
+<div class="app">
+  <header class="topbar">
+    <button class="brand" id="homeBrand" onclick="go(null)" aria-label="Home">
+      <span class="logo-wrap"><span class="logo-fallback">U</span></span>
+      <span class="brand-text"><strong>Universal Cornea Care Mission</strong><small>SightConnect · <span id="modTitle">Interactive Experience</span></small></span>
+    </button>
+    <nav class="stagebar" id="stagebar" aria-label="Module progress"></nav>
+    <button class="home-btn" id="homeBtn" aria-label="Home">⌂ <span>Home</span></button>
+  </header>
+
+  <main class="stage" id="stage" tabindex="-1"></main>
+
+  <footer class="footer" id="footer" hidden>
+    <div class="f-left">
+      <button class="btn btn-ghost" id="backBtn">← Back</button>
+      <button class="btn btn-ghost" id="footHome">⌂ Home</button>
+      <button class="btn btn-ghost" id="restartBtn">↺ Restart</button>
+    </div>
+    <div class="step-info" id="stepInfo"></div>
+    <div class="f-right"><span class="nav-hint" id="navHint"></span><button class="btn btn-primary btn-lg" id="nextBtn">Continue →</button></div>
+  </footer>
+</div>
+
+<!-- Video player -->
+<div class="player" id="player" hidden>
+  <div class="p-top">
+    <div><small id="pcredit"></small><strong id="ptitle">Video</strong></div>
+    <div class="p-actions">
+      <button class="pbtn" id="pmin">▁ Minimize</button>
+      <button class="pbtn" id="pfull">⛶ Fullscreen</button>
+      <button class="pbtn pbtn-solid pclose">Finish &amp; return ✕</button>
+    </div>
+  </div>
+  <div class="p-frame">
+    <video id="pvideo" playsinline controls preload="auto"></video>
+    <div class="p-missing" id="pmissing" hidden>
+      <div class="pm-icon">▶</div>
+      <strong>Video coming soon</strong>
+      <p>This video is being produced. Add the file below to the <b>videos</b> folder and it will play here automatically.</p>
+      <code id="pmissFile"></code>
+      <button class="btn btn-primary pclose">Return to the experience</button>
+    </div>
+    <div class="p-end" id="pend" hidden>
+      <button class="btn btn-ghost-light preplay">↺ Replay</button>
+      <button class="btn btn-primary pclose">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF side viewer -->
+<aside class="drawer" id="drawer" aria-label="Document viewer">
+  <div class="d-head"><div><small>DOCUMENT</small><strong id="dtitle">Document</strong></div><button class="pbtn dark" id="dclose">Close ✕</button></div>
+  <div class="d-body" id="dbody"></div>
+</aside>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden><div class="lb-card"><button class="lb-close" id="lbclose" aria-label="Close">✕</button><div id="lbbody" class="lb-body"></div></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="draft-pill">DEMO · synthetic data</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/mod-ipledge.js"></script>
+<script src="js/mod-eyebank.js"></script>
+<script src="js/mod-distribution.js"></script>
+<script src="js/mod-sarathi.js"></script>
+</body>
+</html>

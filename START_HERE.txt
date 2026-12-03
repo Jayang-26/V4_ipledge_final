@@ -1,0 +1,64 @@
+UCCM SIGHTCONNECT - INTERACTIVE EXPERIENCE (v4, section hubs + Q&A games)
+=========================================================================
+
+FLOW (each module opens on a section screen laid out like Home, with an Explore button per box)
+
+01 iPledge (2)      Boxes: Understand iPledge | Receive iPledge Certificate (opens healthconnecttech.org/ipledge)
+                    What is iPledge (4 points, facts, awareness video) -> Myth-or-fact quiz
+02 Eye Banking (8)  Boxes: Collection | Processing | Evaluation | Quiz
+                    Donor notification & team -> Family consent -> Documents & recovery
+                    -> Processing + preservation-medium game -> Evaluation (5 checks + tissue profile)
+                    -> "Which surgery fits?" tissue game -> Inventory summary -> Quiz
+03 Distribution (6) Boxes: Request | Match | Transfer | Transplant
+                    Surgeon request form -> Available tissues (match / review / not met)
+                    -> Compare + eye-bank acceptance (or decline) -> Transfer: touch the OT coordinator's signature box; dispatch, transit and handover follow automatically
+                    -> Transplant steps + video + utilisation report -> Quiz
+04 Sarathi (8)      Boxes: Onboarding | SightConnect & Chatbot | Continuous Monitoring | Local Doctor Network
+                    (Continuous Monitoring opens 2 boxes: Continuous Monitoring | History)
+                    Components -> Onboarding + Care Package (guides, PDFs, follow-up schedule, ID card)
+                    -> Chatbot (Pixel 7a frame) -> Local doctor prescription, saved & shared with surgeon
+                    -> Monitoring A-E (reminders, check-in, SOS, doctor referral, risk alert)
+                    -> Patient history -> Quiz -> Feedback + summary
+
+Footer on every screen: Back · Home · Restart · Continue. Header pills jump between stages.
+The kiosk returns to Home after 2.5 minutes without a touch (not while a video is playing).
+
+LAUNCH
+- Double-click run_windows.bat   (or: py -m http.server 8000, then open http://localhost:8000)
+- For the booth: start Chrome in kiosk mode:  chrome --kiosk http://localhost:8000
+- GitHub Pages works too, but keep the local version as a fallback for venue Wi-Fi.
+
+VIDEOS  (folder: videos/ - names are CASE-SENSITIVE on GitHub Pages)
+  All videos together: 24.9 MB (limit 25 MB), all with sound except the chatbot (silent recording). Re-cut with: python scripts/cut_videos.py --master <film>
+  Untouched:
+    meenas-story.mp4                      full film, 1:44, 1280x720 (Home screen button)
+    sarathi-chatbot.mp4                   chatbot screen recording, 540x1200, no audio (phone frame)
+  Cut from "SightConnect V2.1" (1920x1080):
+    ipledge-awareness.mp4                 0:00-0:06   iPledge 2024
+    eyebank-collection.mp4                0:06-0:15   a wish remembered, family -> eye bank
+    eyebank-processing-evaluation.mp4     0:16-0:26   transport, processing, evaluation, storage
+    distribution-request.mp4              0:27-0:53   Meena's diagnosis, referral, tissue request
+    distribution-match-transfer.mp4       0:54-1:02   match, eye-bank acceptance, dispatch
+    distribution-transplant.mp4           1:03-1:07   transplant
+    sarathi-local-doctor-onboarding.mp4   1:08-1:15   records shared with the local doctor
+    sarathi-follow-up.mp4                 1:16-1:44   timely referral, recovery, end card
+  "Watch video" opens the player in true fullscreen (whole frame, native controls).
+  Esc or "Finish & return" pauses and closes it.
+
+PDFs  (folder: docs/ - shown in the side viewer)
+    sarathi-post-op-care-guide.pdf, sarathi-eye-drops-medicines.pdf, ipledge-certificate.pdf
+
+IMAGES  (folder: assets/ - optional)
+    sarathi-id-card.jpg
+
+EDITING CONTENT
+    js/data.js            videos, PDFs, preservation media, evaluation stages, tissue game, inventory
+    js/mod-*.js           screen text and quiz questions for each module
+    Visitor feedback tallies are kept in the browser (localStorage keys uccm_fb, uccm_fb_other).
+
+VALIDATION BEFORE PUBLIC USE
+All names, times and clinical values are synthetic/illustrative. Get sign-off on: consent form &
+document list (collection team), media/temperatures/expiry (RIEB processing), evaluation steps and
+tissue profiles (Aveneeth), request form & matching rules (cornea surgeons / LVPEI), transfer and
+utilisation documents (distribution), Sarathi features, prescription and escalation pathways.
+The certificate is an awareness/participation certificate, not an official pledge registration.
